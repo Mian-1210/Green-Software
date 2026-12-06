@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ===== Make 2 panels same height ===== */
+    .wrap{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: stretch; /* key: stretch both columns to same height */
+    }
+
+    .panel{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text);
+      height: 100%; /* key: fill stretched grid row */
+    }
+
+    .title{
+      margin: 0 0 10px;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .muted{ color: var(--muted); font-size: 13px; }
+
+    .row{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row:last-child{ border-bottom:none; }
+
+    .items{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 12px;
+      align-items:center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--card);
+    }
+
+    .item img{
+      width:74px; height:74px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .iname{
+      margin:0;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .meta{
+      margin-top: 4px;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price{
+      font-weight: 900;
+      color: var(--text);
+      text-align:right;
+      white-space: nowrap;
+    }
+
+    .form{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .form label{
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .form input, .form textarea, .form select{
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea{ resize: vertical; min-height: 84px; }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary{
+      background: var(--brand);
+      color:#fff;
+      border:none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 900;
+    }
+
+    .btn-outline{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 900;
+    }
+
+    .empty{
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text);
+    }
+
+    .toast{
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display:none;
+    }
+
+    /* Theme button label alignment (icon + text) */
+    .theme-toggle{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== Header matches other pages ===== -->
+<header class="site-header">
+  <div class="header-left">
+    <img class="search-logo" src="images/logo.png" alt="Taobao logo">
+    <div>
+      <div class="brand-name">Taobao Singapore</div>
+      <div class="brand-sub">Local sustainable demo</div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <a href="history.html">History</a>
+  </nav>
+
+  <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 <span class="toggle-text">Dark</span>
+  </button>
+</header>
+
+<main>
+  <h3>Checkout</h3>
+
+  <div id="mainArea"></div>
+
+  <div id="toast" class="toast"></div>
+</main>
+
+<footer>
+  Local demo
+</footer>
+
+<script>
+  /* ===== THEME TOGGLE (with label) ===== */
+  const themeBtn = document.getElementById("themeToggle");
+  const themeText = themeBtn.querySelector(".toggle-text");
+
+  function setTheme(mode){
+    if(mode === "dark"){
+      document.body.classList.add("dark");
+      themeBtn.firstChild.textContent = "☀️ ";
+      themeText.textContent = "Light";
+    }else{
+      document.body.classList.remove("dark");
+      themeBtn.firstChild.textContent = "🌙 ";
+      themeText.textContent = "Dark";
+    }
+    localStorage.setItem("theme", mode);
+  }
+
+  setTheme(localStorage.getItem("theme") || "light");
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    setTheme(isDark ? "light" : "dark");
+  });
+
+  /* ===== Storage helpers ===== */
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem("cart_items") || "[]"); }
+    catch { return []; }
+  }
+  function setCart(cart){
+    localStorage.setItem("cart_items", JSON.stringify(cart));
+  }
+  function getHistory(){
+    try { return JSON.parse(localStorage.getItem("order_history") || "[]"); }
+    catch { return []; }
+  }
+  function setHistory(history){
+    localStorage.setItem("order_history", JSON.stringify(history));
+  }
+
+  function toNumber(n){
+    const x = Number(n);
+    return Number.isFinite(x) ? x : 0;
+  }
+
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.style.display = "none", 1800);
+  }
+
+  /* ===== Render ===== */
+  function render(){
+    const area = document.getElementById("mainArea");
+    const cart = getCart();
+
+    if (!cart.length){
+      area.innerHTML = `
+        <div class="empty">
+          Your cart is empty. Go back and add a <b>water bottle</b> first.
+          <div class="actions" style="margin-top:12px;">
+            <button class="btn-outline" type="button" onclick="location.href='index.html'">← Continue shopping</button>
+            <button class="btn-primary" type="button" onclick="location.href='history.html'">View Order History</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    let subtotal = 0;
+    const itemsHtml = cart.map(item => {
+      const currency = item.currency || "¥";
+      const price = toNumber(item.price);
+      const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+      const line = price * qty;
+      subtotal += line;
+
+      return `
+        <div class="item">
+          <img loading="lazy" src="${item.image || ""}" alt="${item.name || "Item"}">
+          <div>
+            <p class="iname">${item.name || "Unnamed item"}</p>
+            <div class="meta">
+              <span>${currency}${price.toFixed(2)}</span>
+              <span>Qty: ${qty}</span>
+              <span>ID: ${item.id || "-"}</span>
+            </div>
+          </div>
+          <div class="price">${currency}${line.toFixed(2)}</div>
+        </div>
+      `;
+    }).join("");
+
+    const shipping = subtotal > 0 ? 4.90 : 0;
+    const discount = 0;
+    const total = Math.max(0, subtotal + shipping - discount);
+
+    area.innerHTML = `
+      <div class="wrap">
+        <section class="panel">
+          <div class="title">Your Items</div>
+          <div class="items">${itemsHtml}</div>
+
+          <div style="margin-top:12px;" class="muted">
+            Tip: You can change quantities in <a href="cart.html">cart</a>.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="title">Delivery & Payment</div>
+
+          <div class="form">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" placeholder="e.g., Tay Mian Yao" />
+            </div>
+
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" placeholder="e.g., 89085001" />
+            </div>
+
+            <div>
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="Block / Unit / Street / Postal code"></textarea>
+            </div>
+
+            <div>
+              <label for="payment">Payment method</label>
+              <select id="payment">
+                <option value="PayNow">PayNow</option>
+                <option value="Card">Card</option>
+                <option value="COD">Cash on Delivery</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="row"><span class="muted">Subtotal</span><strong>¥${subtotal.toFixed(2)}</strong></div>
+            <div class="row"><span class="muted">Shipping</span><strong>¥${shipping.toFixed(2)}</strong></div>
+            <div class="row"><span class="muted">Discount</span><strong>-¥${discount.toFixed(2)}</strong></div>
+            <div class="row"><span class="muted">Total</span><strong>¥${total.toFixed(2)}</strong></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-outline" type="button" onclick="location.href='cart.html'">← Back to Cart</button>
+            <button class="btn-primary" id="placeOrderBtn" type="button">Place Order</button>
+          </div>
+
+          <div class="muted" style="margin-top:10px;">
+            This is a local demo: orders are saved in your browser only.
+          </div>
+        </section>
+      </div>
+    `;
+
+    document.getElementById("placeOrderBtn").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const payment = document.getElementById("payment").value;
+
+      if (!name || !phone || !address){
+        showToast("⚠️ Please fill in name, phone, and address.");
+        return;
+      }
+
+      const orderId = "ORD-" + Date.now();
+      const order = {
+        id: orderId,
+        createdAt: new Date().toISOString(),
+        customer: { name, phone, address },
+        payment,
+        totals: { subtotal, shipping, discount, total },
+        items: cart.map(x => ({
+          id: x.id,
+          name: x.name,
+          price: toNumber(x.price),
+          currency: x.currency || "¥",
+          qty: Math.max(1, parseInt(x.qty, 10) || 1),
+          image: x.image || ""
+        }))
+      };
+
+      const history = getHistory();
+      history.unshift(order);
+      setHistory(history);
+
+      setCart([]);
+      location.href = "history.html?new=" + encodeURIComponent(orderId);
+    });
+  }
+
+  render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Computer / Accessories / Office – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<main>
+
+  <!-- ===== PAGE HEADER ===== -->
+<div class="page-top">
+  <div class="page-left">
+    <h2>Computer / Accessories / Office</h2>
+    <nav class="page-nav">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="#">Computer</a>
+    </nav>
+  </div>
+
+  <button id="themeToggle" class="theme-toggle small-btn" type="button">
+    🌙 Dark
+  </button>
+</div>
+
+
+  <p class="small">Browse by sub-category</p>
+
+  <!-- ================= COMPUTERS ================= -->
+  <h3>Computers & Devices</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">Laptops</a>
+    <a href="#" class="cat-card">Desktop PCs</a>
+    <a href="#" class="cat-card">All-in-One Computers</a>
+    <a href="#" class="cat-card">Mini PCs</a>
+    <a href="#" class="cat-card">Tablets</a>
+    <a href="#" class="cat-card">Monitors</a>
+  </div>
+
+  <!-- ================= ACCESSORIES ================= -->
+  <h3>Computer Accessories</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">Keyboards</a>
+    <a href="#" class="cat-card">Mouse & Trackpads</a>
+    <a href="#" class="cat-card">Webcams</a>
+    <a href="#" class="cat-card">Headsets & Microphones</a>
+    <a href="#" class="cat-card">Laptop Stands</a>
+    <a href="#" class="cat-card">Cooling Pads</a>
+  </div>
+
+  <!-- ================= CABLES & POWER ================= -->
+  <h3>Cables & Power</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">USB Cables</a>
+    <a href="#" class="cat-card">HDMI / DisplayPort</a>
+    <a href="#" class="cat-card">Charging Cables</a>
+    <a href="#" class="cat-card">Power Adapters</a>
+    <a href="#" class="cat-card">Extension Cords</a>
+    <a href="#" class="cat-card">Power Strips</a>
+  </div>
+
+  <!-- ================= STORAGE ================= -->
+  <h3>Storage Devices</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">USB Flash Drives</a>
+    <a href="#" class="cat-card">External Hard Drives</a>
+    <a href="#" class="cat-card">External SSD</a>
+    <a href="#" class="cat-card">Memory Cards</a>
+    <a href="#" class="cat-card">Card Readers</a>
+    <a href="#" class="cat-card">NAS Storage</a>
+  </div>
+
+  <!-- ================= PHONE & MOBILE ================= -->
+  <h3>Phone & Mobile Accessories</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">Phone Chargers</a>
+    <a href="#" class="cat-card">Power Banks</a>
+    <a href="#" class="cat-card">Phone Cables</a>
+    <a href="#" class="cat-card">Phone Stands</a>
+    <a href="#" class="cat-card">Phone Holders (Car / Desk)</a>
+    <a href="#" class="cat-card">Screen Protectors</a>
+  </div>
+
+  <!-- ================= OFFICE ================= -->
+  <h3>Office Equipment & Supplies</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">Printers</a>
+    <a href="#" class="cat-card">Scanners</a>
+    <a href="#" class="cat-card">Printer Ink & Toner</a>
+    <a href="#" class="cat-card">Paper & Notebooks</a>
+    <a href="#" class="cat-card">Folders & Files</a>
+    <a href="#" class="cat-card">Desk Organizers</a>
+  </div>
+
+  <!-- ================= OFFICE FURNITURE ================= -->
+  <h3>Office Furniture</h3>
+  <div class="grid card">
+    <a href="#" class="cat-card">Office Chairs</a>
+    <a href="#" class="cat-card">Office Desks</a>
+    <a href="#" class="cat-card">Standing Desks</a>
+    <a href="#" class="cat-card">Desk Lamps</a>
+    <a href="#" class="cat-card">Bookshelves</a>
+    <a href="#" class="cat-card">Drawer Cabinets</a>
+  </div>
+
+</main>
+
+<footer>
+  Local demo
+</footer>
+
+<!-- ===== THEME TOGGLE SCRIPT (WITH WORDS) ===== -->
+<script>
+  const themeBtn = document.getElementById("themeToggle");
+
+  function updateThemeButton(){
+    const isDark = document.body.classList.contains("dark");
+    themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+  }
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+  updateThemeButton();
+
+  themeBtn.onclick = () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+      "theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
+    updateThemeButton();
+  };
+</script>
+
+</body>
+</html>

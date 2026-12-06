@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order History – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .panel{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text);
+    }
+    .muted{ color: var(--muted); font-size: 13px; }
+    .order{
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow:hidden;
+    }
+    .order-head{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    body.dark .order-head{ background: rgba(255,255,255,0.06); }
+
+    .oid{ font-weight: 900; }
+    .badge{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--brand);
+      color:#fff;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .items{
+      padding: 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      align-items:center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--card);
+    }
+    .item img{
+      width:64px; height:64px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .iname{
+      margin:0;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .line{
+      margin-top: 4px;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .price{
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+      text-align:right;
+    }
+
+    .order-foot{
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn-primary{
+      background: var(--brand);
+      color:#fff;
+      border:none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 900;
+    }
+    .btn-outline{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 900;
+    }
+
+    .empty{
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      background: var(--card);
+      margin-top: 12px;
+    }
+    .toast{
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ UPDATED HEADER (matches your other pages) -->
+<header class="site-header">
+  <div class="header-left">
+    <img class="search-logo" src="images/logo.png" alt="Taobao logo">
+    <div>
+      <div class="brand-name">Taobao Singapore</div>
+      <div class="brand-sub">Local sustainable demo</div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <a href="history.html">History</a>
+  </nav>
+
+  <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 <span class="toggle-text">Dark</span>
+  </button>
+</header>
+
+<main>
+  <h3>Order History</h3>
+
+  <div class="panel">
+    <div class="muted">Orders are saved locally in your browser (demo).</div>
+
+    <div class="actions">
+      <button class="btn-outline" type="button" onclick="location.href='index.html'">← Continue shopping</button>
+      <button class="btn-outline" id="clearHistoryBtn" type="button">Clear history</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="historyArea"></div>
+  </div>
+</main>
+
+<footer>
+  Local demo
+</footer>
+
+<script>
+  /* ✅ THEME TOGGLE (with label) */
+  const themeBtn = document.getElementById("themeToggle");
+  const themeText = themeBtn.querySelector(".toggle-text");
+
+  function setTheme(mode){
+    if(mode === "dark"){
+      document.body.classList.add("dark");
+      themeBtn.firstChild.textContent = "☀️ ";
+      themeText.textContent = "Light";
+    }else{
+      document.body.classList.remove("dark");
+      themeBtn.firstChild.textContent = "🌙 ";
+      themeText.textContent = "Dark";
+    }
+    localStorage.setItem("theme", mode);
+  }
+
+  setTheme(localStorage.getItem("theme") || "light");
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    setTheme(isDark ? "light" : "dark");
+  });
+
+  function getHistory(){
+    try { return JSON.parse(localStorage.getItem("order_history") || "[]"); }
+    catch { return []; }
+  }
+  function setHistory(history){
+    localStorage.setItem("order_history", JSON.stringify(history));
+  }
+
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.style.display = "none", 1800);
+  }
+
+  function formatDate(iso){
+    try{
+      const d = new Date(iso);
+      return d.toLocaleString();
+    } catch {
+      return iso || "";
+    }
+  }
+
+  function render(){
+    const area = document.getElementById("historyArea");
+    const history = getHistory();
+
+    const params = new URLSearchParams(location.search);
+    const newId = params.get("new");
+
+    if (!history.length){
+      area.innerHTML = `
+        <div class="empty">
+          No orders yet. Go add a <b>water bottle</b> and checkout!
+        </div>
+      `;
+      return;
+    }
+
+    area.innerHTML = history.map(order => {
+      const items = (order.items || []).map(it => {
+        const cur = it.currency || "¥";
+        const price = Number(it.price) || 0;
+        const qty = Math.max(1, parseInt(it.qty, 10) || 1);
+        const line = price * qty;
+
+        return `
+          <div class="item">
+            <img loading="lazy" src="${it.image || ""}" alt="${it.name || "Item"}">
+            <div>
+              <p class="iname">${it.name || "Unnamed item"}</p>
+              <div class="line">
+                <span>${cur}${price.toFixed(2)}</span>
+                <span>Qty: ${qty}</span>
+                <span>ID: ${it.id || "-"}</span>
+              </div>
+            </div>
+            <div class="price">${cur}${line.toFixed(2)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = order?.totals?.total ?? 0;
+
+      return `
+        <div class="order" id="${order.id}">
+          <div class="order-head">
+            <div>
+              <div class="oid">${order.id}</div>
+              <div class="muted">${formatDate(order.createdAt)}</div>
+              <div class="muted">Payment: ${order.payment || "-"}</div>
+            </div>
+            ${newId && newId === order.id ? `<span class="badge">NEW</span>` : ``}
+          </div>
+
+          <div class="items">${items}</div>
+
+          <div class="order-foot">
+            <div class="muted">
+              Ship to: ${order?.customer?.address ? order.customer.address : "-"}
+            </div>
+            <div style="font-weight:900;">Total: ¥${Number(total).toFixed(2)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    if (!confirm("Clear all order history? (demo)")) return;
+    setHistory([]);
+    showToast("🗑️ History cleared");
+    render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

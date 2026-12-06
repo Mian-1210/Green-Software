@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Results – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .results-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin: 8px 0 18px;
+    }
+    .results-title{
+      margin:0;
+      font-size:20px;
+      font-weight:900;
+    }
+    .results-count{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .results-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .product-card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      color: var(--text);
+    }
+    .product-link{
+      text-decoration:none;
+      color: inherit;
+      display:block;
+    }
+    .product-link:hover .product-name{
+      text-decoration: underline;
+    }
+    .product-card img{
+      width:100%;
+      height:170px;
+      object-fit:cover;
+      border-radius: 12px;
+      display:block;
+    }
+    .product-name{
+      margin:0;
+      font-weight:800;
+      color: var(--text);
+    }
+    .product-price{
+      margin:0;
+      font-weight:900;
+      color: var(--text);
+    }
+    .product-actions{
+      margin-top:auto;
+      display:flex;
+      gap:10px;
+    }
+    .btn-outline{
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      flex:1;
+    }
+    .btn-primary{
+      background: var(--brand);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      flex:1;
+    }
+    .empty{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--text);
+    }
+    .hint{
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .toast{
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ UPDATED HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <img class="search-logo" src="images/logo.png" alt="Taobao logo">
+    <div>
+      <div class="brand-name">Taobao Singapore</div>
+      <div class="brand-sub">Local sustainable demo</div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="login.html">Log In</a>
+    <a href="cart.html">Cart</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 <span class="toggle-text">Dark</span>
+  </button>
+</header>
+
+<main>
+  <!-- Search again -->
+  <div class="search search-wide">
+  <input id="searchInput" type="text" placeholder="Search for products">
+  <button type="button" id="searchBtn" class="search-btn">Search</button>
+  <button class="search-btn" type="button" onclick="window.location.href='index.html'">← Back</button>
+</div>
+
+
+  <div class="results-header">
+    <div>
+      <p class="results-title" id="resultsTitle">Search Results</p>
+      <p class="results-count" id="resultsCount"></p>
+    </div>
+    
+  </div>
+
+  <div id="resultsArea"></div>
+  <div id="toast" class="toast"></div>
+</main>
+
+<footer>
+  Prices shown in RMB. Local demo.Lightweight design reduces data and energy usage.
+</footer>
+
+<script>
+  // ✅ Theme toggle (with label)
+  const themeBtn = document.getElementById("themeToggle");
+  const themeText = themeBtn.querySelector(".toggle-text");
+
+  function setTheme(mode){
+    if(mode === "dark"){
+      document.body.classList.add("dark");
+      themeBtn.firstChild.textContent = "☀️ ";
+      themeText.textContent = "Light";
+    }else{
+      document.body.classList.remove("dark");
+      themeBtn.firstChild.textContent = "🌙 ";
+      themeText.textContent = "Dark";
+    }
+    localStorage.setItem("theme", mode);
+  }
+
+  // init
+  setTheme(localStorage.getItem("theme") || "light");
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    setTheme(isDark ? "light" : "dark");
+  });
+
+  // ---------- Helpers ----------
+  function norm(s){ return (s || "").trim().toLowerCase(); }
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem("cart_items") || "[]"); }
+    catch { return []; }
+  }
+  function setCart(cart){
+    localStorage.setItem("cart_items", JSON.stringify(cart));
+  }
+
+  function addToCart(item){
+    const cart = getCart();
+    const existing = cart.find(x => x.id === item.id);
+    if (existing) existing.qty += 1;
+    else cart.push({ ...item, qty: 1 });
+    setCart(cart);
+    showToast(`✅ Added to cart: ${item.name}`);
+  }
+
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.style.display = "none", 1800);
+  }
+
+  // ---------- Read query ----------
+  const params = new URLSearchParams(window.location.search);
+  const qRaw = params.get("q") || "";
+  const q = norm(qRaw);
+
+  document.getElementById("resultsTitle").textContent = `Results for: "${qRaw}"`;
+  document.getElementById("searchInput").value = qRaw;
+
+  const matchesWaterBottle = (q === "water bottle");
+  const resultsArea = document.getElementById("resultsArea");
+  const resultsCount = document.getElementById("resultsCount");
+
+  if (matchesWaterBottle) {
+    resultsCount.textContent = "1 item found";
+
+    resultsArea.innerHTML = `
+      <div class="results-grid">
+        <article class="product-card">
+
+          <!-- Clickable area (ONLY image + name) -->
+          <a class="product-link" href="product-water-bottle.html">
+            <img loading="lazy" src="images/water bottle.png" alt="Reusable Water Bottle">
+            <p class="product-name">Reusable Water Bottle</p>
+          </a>
+
+          <p class="product-price">¥29.90</p>
+
+          <div class="product-actions">
+            <button class="btn-outline" type="button" id="saveBtn">♡ Save</button>
+            <button class="btn-primary" type="button" id="addBtn">Add to Cart</button>
+          </div>
+
+        </article>
+      </div>
+    `;
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      alert("Saved to favourites (demo)");
+    });
+
+    document.getElementById("addBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      addToCart({
+        id: "water-bottle",
+        name: "Reusable Water Bottle",
+        price: 29.90,
+        currency: "¥",
+        image: "images/water bottle.png"
+      });
+    });
+
+  } else {
+    resultsCount.textContent = "0 items found";
+    resultsArea.innerHTML = `
+      <div class="empty">
+        <strong>No results found.</strong>
+        <div class="hint">Try searching exactly: <b>water bottle</b></div>
+      </div>
+    `;
+  }
+
+  // Search again
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn = document.getElementById("searchBtn");
+
+  function goSearch(){
+    const newQ = searchInput.value.trim();
+    if (!newQ) return;
+    window.location.href = "results.html?q=" + encodeURIComponent(newQ);
+  }
+  searchBtn.addEventListener("click", goSearch);
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") goSearch();
+  });
+</script>
+
+</body>
+</html>

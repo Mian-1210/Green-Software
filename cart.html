@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Page-specific cart styles -->
+  <style>
+    .cart-wrap{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cart-row{
+      display:grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 12px;
+      align-items:center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-row:last-child{ border-bottom:none; }
+
+    .cart-row img{
+      width:90px;
+      height:90px;
+      object-fit:cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .cart-name{
+      margin:0;
+      font-weight:900;
+      color: var(--text);
+    }
+
+    .cart-meta{
+      margin-top:6px;
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qty{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      justify-self:end;
+    }
+
+    .qty button{
+      padding:8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor:pointer;
+    }
+
+    .qty span{
+      min-width: 26px;
+      text-align:center;
+      font-weight: 900;
+    }
+
+    .cart-summary{
+      margin-top: 14px;
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .total{
+      font-size:20px;
+      font-weight:900;
+      color: var(--text);
+    }
+
+    .empty{
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: var(--card);
+    }
+
+    .theme-toggle{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-left">
+    <img class="search-logo" src="images/logo.png" alt="Taobao logo">
+    <div>
+      <div class="brand-name">Taobao Singapore</div>
+      <div class="brand-sub">Local sustainable demo</div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="login.html">Log In</a>
+    <a href="cart.html">Cart</a>
+    <a href="help.html">Help</a>
+  </nav>
+
+  <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 <span class="toggle-text">Dark</span>
+  </button>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+  <h3>Your Cart</h3>
+
+  <div id="cartArea"></div>
+
+  <div style="margin-top:14px;">
+    <button class="btn-outline" type="button" onclick="window.location.href='index.html'">
+      ← Continue shopping
+    </button>
+  </div>
+</main>
+
+<footer>
+  Local demo
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+  /* ===== THEME TOGGLE ===== */
+  const themeBtn = document.getElementById("themeToggle");
+  const themeText = themeBtn.querySelector(".toggle-text");
+
+  function setTheme(mode){
+    if(mode === "dark"){
+      document.body.classList.add("dark");
+      themeBtn.firstChild.textContent = "☀️ ";
+      themeText.textContent = "Light";
+    }else{
+      document.body.classList.remove("dark");
+      themeBtn.firstChild.textContent = "🌙 ";
+      themeText.textContent = "Dark";
+    }
+    localStorage.setItem("theme", mode);
+  }
+
+  setTheme(localStorage.getItem("theme") || "light");
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    setTheme(isDark ? "light" : "dark");
+  });
+
+  /* ===== CART LOGIC ===== */
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem("cart_items") || "[]"); }
+    catch { return []; }
+  }
+
+  function setCart(cart){
+    localStorage.setItem("cart_items", JSON.stringify(cart));
+  }
+
+  function render(){
+    const cartArea = document.getElementById("cartArea");
+    const cart = getCart();
+
+    if (!cart.length) {
+      cartArea.innerHTML = `
+        <div class="empty">
+          Your cart is empty. Try searching for <b>water bottle</b> and add it!
+        </div>
+      `;
+      return;
+    }
+
+    let total = 0;
+
+    const rows = cart.map(item => {
+      const price = Number(item.price) || 0;
+      const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+      total += price * qty;
+
+      return `
+        <div class="cart-row">
+          <img loading="lazy" src="${item.image || ""}" alt="${item.name}">
+          <div>
+            <p class="cart-name">${item.name}</p>
+            <div class="cart-meta">
+              <span>¥${price.toFixed(2)}</span>
+              <span>ID: ${item.id}</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button data-action="minus" data-id="${item.id}">−</button>
+            <span>${qty}</span>
+            <button data-action="plus" data-id="${item.id}">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    cartArea.innerHTML = `
+      <div class="cart-wrap">
+        ${rows}
+        <div class="cart-summary">
+          <div class="total">Total: ¥${total.toFixed(2)}</div>
+          <button class="btn-primary" onclick="location.href='order.html'">Checkout</button>
+        </div>
+      </div>
+    `;
+
+    cartArea.querySelectorAll("button[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const cart = getCart();
+        const item = cart.find(i => i.id === id);
+        if(!item) return;
+
+        if(action === "plus") item.qty++;
+        if(action === "minus") item.qty--;
+
+        setCart(cart.filter(i => i.qty > 0));
+        render();
+      });
+    });
+  }
+
+  render();
+</script>
+
+</body>
+</html>

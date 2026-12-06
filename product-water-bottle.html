@@ -1,0 +1,217 @@
+<!-- =========================
+     product-water-bottle.html
+     ========================= -->
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reusable Water Bottle – Taobao Singapore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- ✅ index-like header (no search bar) -->
+<header class="site-header">
+  <div class="header-left">
+    <img class="search-logo" src="images/logo.png" alt="Taobao logo" />
+    <div class="brand-text">
+      <div class="brand-name">Taobao Singapore</div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+
+  <!-- theme button shows icon + word -->
+  <button id="themeToggle" class="theme-toggle small-btn" type="button">🌙 Light</button>
+</header>
+
+<main>
+
+  <div class="product-wrap">
+
+    <!-- IMAGE -->
+    <div class="card">
+      <div class="imgbox">
+        <img id="productImg" src="images/water bottle.png" alt="Reusable Water Bottle">
+      </div>
+      <p class="muted">Selected: <strong id="chosenText">Default • 500ml</strong></p>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="card">
+      <h1 class="title">Reusable Water Bottle</h1>
+      <p class="muted">BPA-free • Leak-proof • Daily use</p>
+
+      <!-- SUMMARY (Total bigger than Per piece via CSS you already have) -->
+      <div class="summary">
+        <div class="row"><span>Total</span><span id="totalPrice">¥29.90</span></div>
+      </div>
+
+      <div class="price" id="unitPrice">Per piece: ¥29.90</div>
+
+      <!-- COLOR -->
+      <div class="block">
+        <div class="p-label">Color</div>
+        <div class="options">
+          <button class="btn-option active" data-color="Default" type="button">Default</button>
+          <button class="btn-option" data-color="Green" type="button">Green</button>
+          <button class="btn-option" data-color="White" type="button">White</button>
+        </div>
+      </div>
+
+      <!-- SIZE -->
+      <div class="block">
+        <div class="p-label">Size</div>
+        <div class="options">
+          <button class="btn-option active" data-size="500" type="button">500ml</button>
+          <button class="btn-option" data-size="700" type="button">700ml</button>
+        </div>
+      </div>
+
+      <!-- QTY -->
+      <div class="block">
+        <div class="p-label">Quantity</div>
+        <div class="qty">
+          <button id="minus" type="button">−</button>
+          <input id="qty" type="number" value="1" min="1" />
+          <button id="plus" type="button">+</button>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button class="btn-outline" type="button" onclick="history.back()">Back</button>
+        <button class="btn-primary" id="addToCart" type="button">Add to Cart</button>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  Local demo
+</footer>
+
+<script>
+  // ---------- Theme toggle (icon + word) ----------
+  const themeBtn = document.getElementById("themeToggle");
+
+  function setTheme(mode){
+    const isDark = mode === "dark";
+    document.body.classList.toggle("dark", isDark);
+    themeBtn.textContent = isDark ? "☀️ Dark" : "🌙 Light";
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  }
+
+  setTheme(localStorage.getItem("theme") === "dark" ? "dark" : "light");
+
+  themeBtn.addEventListener("click", () => {
+    const nowDark = !document.body.classList.contains("dark");
+    setTheme(nowDark ? "dark" : "light");
+  });
+
+  // ---------- Product logic ----------
+  const IMAGES = {
+    "Default": "images/water bottle.png",
+    "Green": "images/water bottle-green.png",
+    "White": "images/water bottle-white.png"
+  };
+
+  const PRICES = { "500": 29.90, "700": 34.90 };
+
+  let state = { color:"Default", size:"500", qty:1 };
+
+  const img = document.getElementById("productImg");
+  const chosen = document.getElementById("chosenText");
+  const unitPrice = document.getElementById("unitPrice");
+  const totalPrice = document.getElementById("totalPrice");
+  const qtyInput = document.getElementById("qty");
+  const toast = document.getElementById("toast");
+
+  function render(){
+    img.src = IMAGES[state.color];
+    chosen.textContent = `${state.color} • ${state.size}ml`;
+    unitPrice.textContent = `Per piece: ¥${PRICES[state.size].toFixed(2)}`;
+    totalPrice.textContent = `¥${(PRICES[state.size] * state.qty).toFixed(2)}`;
+  }
+
+  document.querySelectorAll("[data-color]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      document.querySelectorAll("[data-color]").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      state.color = b.dataset.color;
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-size]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      document.querySelectorAll("[data-size]").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      state.size = b.dataset.size;
+      render();
+    });
+  });
+
+  document.getElementById("minus").addEventListener("click", ()=>{
+    if(state.qty > 1){
+      state.qty--;
+      qtyInput.value = state.qty;
+      render();
+    }
+  });
+
+  document.getElementById("plus").addEventListener("click", ()=>{
+    state.qty++;
+    qtyInput.value = state.qty;
+    render();
+  });
+
+  qtyInput.addEventListener("input", ()=>{
+    state.qty = Math.max(1, Number(qtyInput.value || 1));
+    qtyInput.value = state.qty;
+    render();
+  });
+
+  function getCart(){
+    try { return JSON.parse(localStorage.getItem("cart_items") || "[]"); }
+    catch { return []; }
+  }
+  function setCart(c){
+    localStorage.setItem("cart_items", JSON.stringify(c));
+  }
+
+  document.getElementById("addToCart").addEventListener("click", ()=>{
+    const id = `water-bottle-${state.size}-${state.color.toLowerCase()}`;
+    const cart = getCart();
+    const found = cart.find(i => i.id === id);
+
+    if(found) found.qty += state.qty;
+    else cart.push({
+      id,
+      name: `Reusable Water Bottle (${state.size}ml, ${state.color})`,
+      price: String(PRICES[state.size]),
+      qty: state.qty,
+      image: IMAGES[state.color]
+    });
+
+    setCart(cart);
+    toast.textContent = "✅ Added to cart";
+    toast.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(()=>toast.style.display="none", 1600);
+  });
+
+  render();
+</script>
+
+</body>
+</html>

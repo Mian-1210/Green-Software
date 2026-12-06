@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taobao Singapore – Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<main>
+  <!-- Search (shorter bar + promo text below) -->
+  <div class="search-wrap">
+    <div class="search">
+      <img class="search-logo" src="images/logo.png" alt="Taobao logo">
+
+      <div class="search-stack">
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Search for products">
+          <button type="button" id="searchBtn">Search</button>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+        </div>
+
+        <div class="search-promo">New Year's susidy. Grab your discount now</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mid-market section -->
+  <div class="card market">
+
+    <!-- Left: Categories -->
+    <div class="market-left">
+      <div class="market-title">Categories</div>
+      <ul class="catlist">
+        <li><a href="category-computer.html">Computer / Accessories / Office</a></li>
+        <li>Home appliances / Mobile</li>
+        <li>Industrial products / Business</li>
+        <li>Furniture / Home decoration</li>
+        <li>Women’s clothing / Men’s clothing</li>
+        <li>Women’s shoes / Men’s shoes</li>
+        <li>Car / Jewelry / Bags</li>
+        <li>Food / Fresh food</li>
+        <li>Mother and baby / Kids</li>
+      </ul>
+    </div>
+
+    <!-- Center -->
+    <div class="market-center">
+
+      <!-- Banner carousel (MANUAL) -->
+      <div class="carousel" id="carousel">
+        <button class="car-btn prev" type="button" aria-label="Previous slide">‹</button>
+
+        <div class="slides" id="slides">
+          <section class="slide bg-fashion">
+            <div class="banner-card">
+              <div class="label">Fashion</div>
+              <div class="headline">Clothing Fashion</div>
+              <div class="sub">Starting from 22% off after coupon</div>
+              <div class="emoji">👕</div>
+            </div>
+          </section>
+
+          <section class="slide bg-electronics">
+            <div class="banner-card">
+              <div class="label">Electronics</div>
+              <div class="headline">Electronics Sale</div>
+              <div class="sub">Up to 40% off gadgets</div>
+              <div class="emoji">📱</div>
+            </div>
+          </section>
+
+          <section class="slide bg-home">
+            <div class="banner-card">
+              <div class="label">Home & Living</div>
+              <div class="headline">Home Refresh</div>
+              <div class="sub">Refresh your home today</div>
+              <div class="emoji">🏠</div>
+            </div>
+          </section>
+        </div>
+
+        <button class="car-btn next" type="button" aria-label="Next slide">›</button>
+        <div class="dots" id="dots" aria-label="Slide selector"></div>
+      </div>
+
+      <!-- Deal tiles -->
+      <div class="tilegrid">
+        <div class="tile">
+          <img loading="lazy" src="images/180.99.jpg" class="tile-img" alt="">
+          <div class="tile-price">$180.99</div>
+        </div>
+        <div class="tile">
+          <img loading="lazy" src="images/79.99.jpg" class="tile-img" alt="">
+          <div class="tile-price">$79.99</div>
+        </div>
+        <div class="tile">
+          <img loading="lazy" src="images/28.20.webp" class="tile-img" alt="">
+          <div class="tile-price">$28.20</div>
+        </div>
+        <div class="tile">
+          <img loading="lazy" src="images/29.60.webp" class="tile-img" alt="">
+          <div class="tile-price">$29.60</div>
+        </div>
+      </div>
+
+      <!-- CNY banner below deal tiles (NO LINK) -->
+      <div class="cny-banner cny-like-carousel" aria-label="New Year banner">
+        <div class="banner-card cny-card">
+          <div class="label">CNY</div>
+          <div class="headline">New Year Subsidy</div>
+          <div class="sub">Grab your discount now • Limited time</div>
+          <div class="emoji">🧧</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right panel -->
+    <div class="market-right">
+      <div class="avatar">🙂</div>
+      <div class="market-title">Good afternoon</div>
+      <div class="small" style="margin-bottom:10px;">
+        Log in to see more recommendations
+      </div>
+
+      <a href="login.html" style="text-decoration:none;">
+        <button class="btn primary" style="width:100%;">Log in now</button>
+      </a>
+
+      <div class="hr"></div>
+
+      <!-- Quick icons -->
+      <div class="quickicons">
+        <div class="qitem">
+          <span>⭐</span>
+          <div class="small">Fav</div>
+        </div>
+
+        <div class="qitem">
+          <span>🎟️</span>
+          <div class="small">Coupons</div>
+        </div>
+
+        <a href="cart.html" class="qitem qlink">
+          <span>🛒</span>
+          <div class="small">Cart</div>
+        </a>
+
+        <a href="history.html" class="qitem qlink">
+          <span>⏱️</span>
+          <div class="small">History</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recommended -->
+  <h3>Recommended for You</h3>
+
+  <div class="pager">
+    <input type="radio" name="recpage" id="p1" checked>
+    <input type="radio" name="recpage" id="p2">
+    <input type="radio" name="recpage" id="p3">
+    <input type="radio" name="recpage" id="p4">
+
+    <div class="pager-tabs">
+      <label for="p1">1</label>
+      <label for="p2">2</label>
+      <label for="p3">3</label>
+      <label for="p4">…</label>
+    </div>
+
+    <!-- PAGE 1 (VIDEO BESIDE 6 PRODUCTS) -->
+    <section class="rec-page page1">
+      <div class="page1-split">
+        <div class="page1-products rec-grid-3">
+          <article class="rec-card">
+            <a class="rec-link" href="product-water-bottle.html" style="text-decoration:none; color:inherit;">
+              <img loading="lazy" src="images/water bottle.png" alt="">
+              <p>Reusable Water Bottle</p>
+              <strong>¥29.90</strong>
+            </a>
+          </article>
+
+          <article class="rec-card"><img loading="lazy" src="images/tote bag.png" alt=""><p>Cotton Tote Bag</p><strong>¥15.00</strong></article>
+          <article class="rec-card"><img loading="lazy" src="images/lamp.png" alt=""><p>LED Desk Lamp</p><strong>¥68.00</strong></article>
+          <article class="rec-card"><img loading="lazy" src="images/t-shirt.png" alt=""><p>Sports T-Shirt</p><strong>¥39.00</strong></article>
+          <article class="rec-card"><img loading="lazy" src="images/mouse.jpg" alt=""><p>Wireless Mouse</p><strong>¥22.00</strong></article>
+          <article class="rec-card"><img loading="lazy" src="images/wallet.jpg" alt=""><p>Minimal Wallet</p><strong>¥18.50</strong></article>
+        </div>
+
+        <div class="page1-video">
+          <video controls preload="none">
+            <source src="images/Live stream - 使用 Clipchamp_1768046525954 制作.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="rec-page page2">
+      <div class="rec-grid rec-grid-3">
+        <article class="rec-card"><div class="dummy-img"></div><p>Portable Blender</p><strong>¥89.00</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>USB Desk Fan</p><strong>¥24.90</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Foldable Backpack</p><strong>¥45.00</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Bluetooth Keyboard</p><strong>¥79.90</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Night Light Lamp</p><strong>¥19.80</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Phone Holder Stand</p><strong>¥12.90</strong></article>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="rec-page page3">
+      <div class="rec-grid rec-grid-3">
+        <article class="rec-card"><div class="dummy-img"></div><p>Yoga Resistance Band</p><strong>¥26.00</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Mini Desk Organizer</p><strong>¥17.50</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>LED Strip Lights</p><strong>¥33.90</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Travel Toiletry Bag</p><strong>¥28.00</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Ceramic Coffee Mug</p><strong>¥14.90</strong></article>
+        <article class="rec-card"><div class="dummy-img"></div><p>Tablet Stand</p><strong>¥21.80</strong></article>
+      </div>
+    </section>
+
+    <!-- PAGE 4 (EMPTY “…”) -->
+    <section class="rec-page page4">
+      <div class="empty-rec">
+        <strong>More coming soon…</strong>
+        <div class="small">This page is intentionally empty (demo).</div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  Prices shown in RMB.
+</footer>
+
+<script>
+  // ======================
+  // Theme toggle (more obvious + swipe)
+  // ======================
+  const themeBtn = document.getElementById("themeToggle");
+
+  function renderThemeButton(){
+    const isDark = document.body.classList.contains("dark");
+    themeBtn.innerHTML = isDark
+      ? `☀️ <span>Light</span>`
+      : `🌙 <span>Dark</span>`;
+  }
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+  renderThemeButton();
+
+  function setTheme(mode){
+    document.body.classList.toggle("dark", mode === "dark");
+    localStorage.setItem("theme", mode);
+    renderThemeButton();
+  }
+
+  themeBtn.onclick = () => {
+    const next = document.body.classList.contains("dark") ? "light" : "dark";
+    setTheme(next);
+  };
+
+  // Swipe on theme button (mobile)
+  let tStartX = null;
+  themeBtn.addEventListener("touchstart", (e) => {
+    tStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  themeBtn.addEventListener("touchend", (e) => {
+    if (tStartX === null) return;
+    const endX = e.changedTouches[0].clientX;
+    const dx = endX - tStartX;
+    tStartX = null;
+    if (Math.abs(dx) < 30) return;
+    if (dx > 0) setTheme("light");
+    else setTheme("dark");
+  });
+
+  // Pointer swipe (desktop)
+  let pStartX = null;
+  themeBtn.addEventListener("pointerdown", (e) => { pStartX = e.clientX; });
+  themeBtn.addEventListener("pointerup", (e) => {
+    if (pStartX === null) return;
+    const dx = e.clientX - pStartX;
+    pStartX = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx > 0) setTheme("light");
+    else setTheme("dark");
+  });
+
+  // ======================
+  // Search (Enter only)
+  // ======================
+  const searchInput = document.getElementById("searchInput");
+  document.getElementById("searchBtn").onclick = () => {
+    const q = searchInput.value.trim();
+    if (!q) return;
+    window.location.href = "results.html?q=" + encodeURIComponent(q);
+  };
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("searchBtn").click();
+  });
+
+  // ======================
+  // Manual Carousel (no auto)
+  // ======================
+  const slidesEl = document.getElementById("slides");
+  const carouselEl = document.getElementById("carousel");
+  const prevBtn = carouselEl.querySelector(".prev");
+  const nextBtn = carouselEl.querySelector(".next");
+  const dotsEl = document.getElementById("dots");
+
+  const slides = Array.from(slidesEl.children);
+  let index = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.addEventListener("click", () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function renderCarousel(){
+    slidesEl.style.transform = `translateX(-${index * 100}%)`;
+    Array.from(dotsEl.children).forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  function goTo(i){
+    index = (i + slides.length) % slides.length;
+    renderCarousel();
+  }
+
+  prevBtn.addEventListener("click", () => goTo(index - 1));
+  nextBtn.addEventListener("click", () => goTo(index + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") goTo(index - 1);
+    if (e.key === "ArrowRight") goTo(index + 1);
+  });
+
+  let cStartX = null;
+  carouselEl.addEventListener("touchstart", (e) => {
+    cStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  carouselEl.addEventListener("touchend", (e) => {
+    if (cStartX === null) return;
+    const endX = e.changedTouches[0].clientX;
+    const dx = endX - cStartX;
+    cStartX = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx > 0) goTo(index - 1);
+    else goTo(index + 1);
+  });
+
+  renderCarousel();
+</script>
+
+</body>
+</html>
